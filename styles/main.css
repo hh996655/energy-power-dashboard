@@ -1,0 +1,412 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+@font-face {
+    font-family: 'Digital';
+    src: url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap');
+    font-display: swap;
+}
+
+body {
+    font-family: 'Orbitron', 'Courier New', monospace;
+    background: #000000;
+    color: #39FF14;
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+    position: relative;
+}
+
+.background-animation {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+}
+
+.grid-lines {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image:
+        linear-gradient(rgba(57, 255, 20, 0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(57, 255, 20, 0.1) 1px, transparent 1px);
+    background-size: 50px 50px;
+    animation: gridMove 20s linear infinite;
+}
+
+.scan-line {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, rgba(57, 255, 20, 0.8), transparent);
+    animation: scanMove 4s linear infinite;
+    box-shadow: 0 0 20px rgba(57, 255, 20, 0.8);
+}
+
+@keyframes gridMove {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(50px, 50px); }
+}
+
+@keyframes scanMove {
+    0% { top: 0; }
+    100% { top: 100%; }
+}
+
+#particles-js {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+.container {
+    width: 100%;
+    height: 100%;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.8);
+    border: 2px solid #39FF14;
+    border-radius: 10px;
+    box-shadow:
+        0 0 20px rgba(57, 255, 20, 0.5),
+        inset 0 0 20px rgba(57, 255, 20, 0.1);
+}
+
+.main-title {
+    font-size: 2.5rem;
+    font-weight: 900;
+    text-align: center;
+    color: #39FF14;
+    text-shadow:
+        0 0 10px rgba(57, 255, 20, 0.8),
+        0 0 20px rgba(57, 255, 20, 0.6),
+        0 0 30px rgba(57, 255, 20, 0.4);
+    animation: titleGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes titleGlow {
+    from {
+        text-shadow:
+            0 0 10px rgba(57, 255, 20, 0.8),
+            0 0 20px rgba(57, 255, 20, 0.6),
+            0 0 30px rgba(57, 255, 20, 0.4);
+    }
+    to {
+        text-shadow:
+            0 0 20px rgba(57, 255, 20, 1),
+            0 0 30px rgba(57, 255, 20, 0.8),
+            0 0 40px rgba(57, 255, 20, 0.6),
+            0 0 50px rgba(57, 255, 20, 0.4);
+    }
+}
+
+.date-time {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #39FF14;
+    text-shadow: 0 0 10px rgba(57, 255, 20, 0.8);
+    background: rgba(0, 0, 0, 0.6);
+    padding: 10px 20px;
+    border: 1px solid #39FF14;
+    border-radius: 5px;
+    box-shadow: 0 0 15px rgba(57, 255, 20, 0.3);
+}
+
+.top-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.card {
+    background: rgba(0, 0, 0, 0.8);
+    border: 2px solid #39FF14;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    box-shadow:
+        0 0 20px rgba(57, 255, 20, 0.5),
+        inset 0 0 20px rgba(57, 255, 20, 0.1);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(57, 255, 20, 0.1), transparent);
+    animation: cardShine 3s linear infinite;
+}
+
+@keyframes cardShine {
+    0% { left: -100%; }
+    100% { left: 100%; }
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow:
+        0 10px 40px rgba(57, 255, 20, 0.7),
+        inset 0 0 30px rgba(57, 255, 20, 0.2);
+}
+
+.card-title {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: #39FF14;
+    text-shadow: 0 0 10px rgba(57, 255, 20, 0.5);
+}
+
+.card-value {
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: #39FF14;
+    text-shadow:
+        0 0 10px rgba(57, 255, 20, 0.8),
+        0 0 20px rgba(57, 255, 20, 0.6);
+    margin-bottom: 5px;
+    animation: valuePulse 2s ease-in-out infinite;
+}
+
+@keyframes valuePulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+.card-value.status-warning {
+    color: #FF4444;
+    text-shadow:
+        0 0 10px rgba(255, 68, 68, 0.8),
+        0 0 20px rgba(255, 68, 68, 0.6);
+    animation: warningBlink 1s ease-in-out infinite;
+}
+
+@keyframes warningBlink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+.card-unit {
+    font-size: 0.9rem;
+    color: #39FF14;
+    opacity: 0.8;
+}
+
+.main-content {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    gap: 20px;
+    flex: 1;
+    min-height: 0;
+}
+
+.left-panel,
+.center-panel,
+.right-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.chart-box {
+    background: rgba(0, 0, 0, 0.8);
+    border: 2px solid #39FF14;
+    border-radius: 10px;
+    padding: 15px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    box-shadow:
+        0 0 20px rgba(57, 255, 20, 0.5),
+        inset 0 0 20px rgba(57, 255, 20, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+.chart-box::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(57, 255, 20, 0.05), transparent);
+    animation: chartShine 4s linear infinite;
+}
+
+@keyframes chartShine {
+    0% { left: -100%; }
+    100% { left: 100%; }
+}
+
+.chart-title {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: #39FF14;
+    text-shadow: 0 0 10px rgba(57, 255, 20, 0.5);
+}
+
+.chart-container {
+    flex: 1;
+    min-height: 200px;
+}
+
+.gauges-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    flex: 1;
+}
+
+.footer {
+    margin-top: 20px;
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.8);
+    border: 2px solid #39FF14;
+    border-radius: 10px;
+    box-shadow:
+        0 0 20px rgba(57, 255, 20, 0.5),
+        inset 0 0 20px rgba(57, 255, 20, 0.1);
+}
+
+.marquee-container {
+    overflow: hidden;
+    position: relative;
+    height: 40px;
+}
+
+.marquee-content {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    position: absolute;
+    white-space: nowrap;
+    animation: marquee 30s linear infinite;
+}
+
+.marquee-content:hover {
+    animation-play-state: paused;
+}
+
+@keyframes marquee {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+}
+
+.equipment-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #39FF14;
+}
+
+.equipment-status {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    display: inline-block;
+    box-shadow: 0 0 10px currentColor;
+}
+
+.equipment-status.online {
+    background-color: #39FF14;
+    color: #39FF14;
+    animation: statusBlink 2s ease-in-out infinite;
+}
+
+.equipment-status.offline {
+    background-color: #666666;
+    color: #666666;
+}
+
+.equipment-status.fault {
+    background-color: #FF4444;
+    color: #FF4444;
+    animation: statusBlink 1s ease-in-out infinite;
+}
+
+@keyframes statusBlink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+@media (max-width: 1400px) {
+    .main-content {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .center-panel {
+        grid-column: 1 / -1;
+    }
+
+    .gauges-container {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 10px;
+    }
+
+    .header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .main-title {
+        font-size: 1.8rem;
+    }
+
+    .date-time {
+        font-size: 1rem;
+    }
+
+    .top-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .main-content {
+        grid-template-columns: 1fr;
+    }
+
+    .gauges-container {
+        grid-template-columns: 1fr;
+    }
+
+    .marquee-content {
+        gap: 30px;
+    }
+}

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>能源电力实时监控中心</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/extension/bmap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/echarts-map-extension-js@1.0.0/dist/echarts-map-extension.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+</head>
+<body>
+    <div class="background-animation">
+        <div class="grid-lines"></div>
+        <div class="scan-line"></div>
+    </div>
+
+    <div id="particles-js"></div>
+
+    <div class="container">
+        <header class="header">
+            <h1 class="main-title">能源电力实时监控中心</h1>
+            <div class="date-time" id="dateTime"></div>
+        </header>
+
+        <section class="top-cards">
+            <div class="card">
+                <h3 class="card-title">今日总发电量</h3>
+                <div class="card-value" id="totalGeneration">0.00</div>
+                <div class="card-unit">GWh</div>
+            </div>
+            <div class="card">
+                <h3 class="card-title">峰值负荷预警</h3>
+                <div class="card-value" id="peakLoad">0.00</div>
+                <div class="card-unit">MW</div>
+            </div>
+            <div class="card">
+                <h3 class="card-title">累计用电户数</h3>
+                <div class="card-value" id="totalUsers">0</div>
+                <div class="card-unit">万户</div>
+            </div>
+            <div class="card">
+                <h3 class="card-title">电网运行状态</h3>
+                <div class="card-value status-normal" id="gridStatus">正常</div>
+            </div>
+            <div class="card">
+                <h3 class="card-title">可再生能源占比</h3>
+                <div class="card-value" id="renewablePercentage">0.0</div>
+                <div class="card-unit">%</div>
+            </div>
+            <div class="card">
+                <h3 class="card-title">碳排放量</h3>
+                <div class="card-value" id="carbonEmissions">0.0</div>
+                <div class="card-unit">万吨</div>
+            </div>
+            <div class="card">
+                <h3 class="card-title">设备运行率</h3>
+                <div class="card-value" id="operatingRate">0.0</div>
+                <div class="card-unit">%</div>
+            </div>
+            <div class="card">
+                <h3 class="card-title">电力需求预测</h3>
+                <div class="card-value" id="demandForecast">0.00</div>
+                <div class="card-unit">MW</div>
+            </div>
+        </section>
+
+        <main class="main-content">
+            <section class="left-panel">
+                <div class="chart-box">
+                    <h3 class="chart-title">发电量分类统计</h3>
+                    <div class="chart-container" id="generationCategoryChart"></div>
+                </div>
+                <div class="chart-box">
+                    <h3 class="chart-title">能源来源分布</h3>
+                    <div class="chart-container" id="energyDistributionChart"></div>
+                </div>
+            </section>
+
+            <section class="center-panel">
+                <div class="chart-box">
+                    <h3 class="chart-title">电力负荷实时波形</h3>
+                    <div class="chart-container" id="loadWaveformChart"></div>
+                </div>
+                <div class="gauges-container">
+                    <div class="chart-box">
+                        <h3 class="chart-title">电压监测</h3>
+                        <div class="chart-container" id="voltageGauge"></div>
+                    </div>
+                    <div class="chart-box">
+                        <h3 class="chart-title">电流监测</h3>
+                        <div class="chart-container" id="currentGauge"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="right-panel">
+                <div class="chart-box">
+                    <h3 class="chart-title">区域电力消耗热力图</h3>
+                    <div class="chart-container" id="consumptionHeatmap"></div>
+                </div>
+                <div class="chart-box">
+                    <h3 class="chart-title">Top5 城市电力消耗排行</h3>
+                    <div class="chart-container" id="topCitiesChart"></div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <div class="marquee-container">
+                <div class="marquee-content" id="equipmentStatus">
+                    <!-- 设备状态信息将通过 JavaScript 动态生成 -->
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="scripts/config.js"></script>
+    <script src="scripts/data.js"></script>
+    <script src="scripts/charts.js"></script>
+    <script src="scripts/animations.js"></script>
+    <script src="scripts/main.js"></script>
+</body>
+</html>
